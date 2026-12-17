@@ -1,4 +1,4 @@
-name: Standalone plugin smoke test
+name: Standalone plugin build and package
 
 on:
   workflow_dispatch:
@@ -11,11 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner: windows-latest
-            cli: node-flow-cli.exe
-          - runner: macos-14
-            cli: node-flow-cli
+        runner: [windows-latest, macos-14]
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v5
@@ -23,9 +19,9 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v5
         with:
-          repository: SuZhouGoldenKey/NodeFlow
-          ref: e938f012ade6c6806680b35268a53a316ecb5310
-          path: .ci-host
+          repository: SuZhouGoldenKey/nodeflow-plugin-sdk
+          ref: c3f56a5f1f071cd8004afd6a361a4ff50dcec8cc
+          path: .ci-sdk
           token: ${{ secrets.NODEFLOW_SDK_READ_TOKEN }}
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
@@ -38,13 +34,8 @@ jobs:
           CARGO_NET_GIT_FETCH_WITH_CLI: "true"
         run: |
           # Only the checkout action needs credentials. Cargo reads the pinned local mirror.
-          sdk_url="$(python -c 'from pathlib import Path; print(Path(".ci-host").resolve().as_uri())')"
-          git config --global "url.${sdk_url}.insteadOf" https://github.com/SuZhouGoldenKey/NodeFlow.git
+          sdk_url="$(python -c 'from pathlib import Path; print(Path(".ci-sdk").resolve().as_uri())')"
+          git config --global "url.${sdk_url}.insteadOf" https://github.com/SuZhouGoldenKey/nodeflow-plugin-sdk.git
           cargo test --workspace --locked
           cargo build --locked --profile plugin -p nodes-process-plugin
           python -B scripts/package.py
-      - name: Verify using the compatible NodeFlow host
-        shell: bash
-        run: |
-          cargo build --locked --manifest-path .ci-host/Cargo.toml -p node-flow-cli -p process-capability -p nodes-values-plugin
-          python -B scripts/verify.py --cli ".ci-host/target/debug/${{ matrix.cli }}" --host-plugins .ci-host/target/debug --zip dist/*.zip

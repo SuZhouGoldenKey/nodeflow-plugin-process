@@ -5,7 +5,7 @@ Requires NodeFlow 2.1.5 with its host-provided **process** capability. This pack
 
 ## Build and package / 构建与打包
 
-Requires Rust and Python 3.9+. The SDK dependencies are pinned to NodeFlow commit `e938f012ade6c6806680b35268a53a316ecb5310`. The SDK source repository is private; an account with read access is required. Cargo uses the available Git credentials if `CARGO_NET_GIT_FETCH_WITH_CLI=true` is set. No sibling NodeFlow checkout is required. / SDK 依赖锁定在指定提交，需要对主仓库有只读权限；不依赖同级源码目录。
+Requires Rust and Python 3.9+. The build uses the standalone private SDK at commit `c3f56a5f1f071cd8004afd6a361a4ff50dcec8cc`. Only read access to [nodeflow-plugin-sdk](https://github.com/SuZhouGoldenKey/nodeflow-plugin-sdk) is needed; Cargo has no dependency on the NodeFlow application repository. Set `CARGO_NET_GIT_FETCH_WITH_CLI=true` to use your own Git credentials. / 编译只需要独立 SDK 仓库的只读权限，不需要 NodeFlow 主仓库权限或同级源码目录。
 
 ```sh
 cargo test --workspace --locked
@@ -26,8 +26,14 @@ On Windows, use `python scripts/package.py` if `python3` is not available. Do no
 
 ## CI verification / 双平台验收
 
-The manual **Standalone plugin smoke test** workflow checks the package with a real CLI host on Windows and macOS. It publishes nothing. To enable it, configure `NODEFLOW_SDK_READ_TOKEN` with read-only Contents access to the private NodeFlow source repository. Do not use a token with write permission. CI checks plugin presence, capability denial, and both localized workflow variants; native desktop Help remains a separate UI check.
+The manual **Standalone plugin build and package** workflow compiles, tests and packages on Windows and macOS; it publishes nothing. Configure `NODEFLOW_SDK_READ_TOKEN` with read-only Contents access to **nodeflow-plugin-sdk**, not the NodeFlow application repository. This CI does not build or download the host.
 
-该手动工作流不会发布。配置只能读取主仓库 Contents 的 `NODEFLOW_SDK_READ_TOKEN` 后，可分别在 Windows 和 macOS 验证加载、拒绝权限和两个语言版本的示例。桌面帮助界面单独验收。
+Local integration is a separate check using a compatible CLI and the host's prebuilt libraries:
+
+```sh
+python3 -B scripts/verify.py --cli <path-to-node-flow-cli> --host-plugins <path-to-host-plugins> --zip <path-to-plugin-zip>
+```
+
+手动 CI 在 Windows 和 macOS 构建、测试和打包，不发布，也不下载主仓库。它只需要读取独立 SDK。用本机已安装或已构建的兼容 CLI 和宿主插件运行上述冒烟脚本，可检查加载、能力拒绝和中英文示例；原生桌面帮助仍需单独验收。
 
 Internal builds serve the organization with authorized SDK access. Confirm redistribution and SDK access before making the repository or binary package public.

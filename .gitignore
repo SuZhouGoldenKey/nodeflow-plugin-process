@@ -2,4 +2,4 @@
 /dist/
 .DS_Store
 __pycache__/
-/.ci-host/
+/.ci-sdk/
