@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["crates/nodes-process", "crates/nodes-process-plugin"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+rust-version = "1.86"
+
+[workspace.dependencies]
+flow-core = { git = "https://github.com/SuZhouGoldenKey/NodeFlow.git", rev = "e938f012ade6c6806680b35268a53a316ecb5310" }
+node-support = { git = "https://github.com/SuZhouGoldenKey/NodeFlow.git", rev = "e938f012ade6c6806680b35268a53a316ecb5310" }
+process-client = { git = "https://github.com/SuZhouGoldenKey/NodeFlow.git", rev = "e938f012ade6c6806680b35268a53a316ecb5310" }
+nodeflow-plugin-sdk = { git = "https://github.com/SuZhouGoldenKey/NodeFlow.git", rev = "e938f012ade6c6806680b35268a53a316ecb5310" }
+nodes-process = { path = "crates/nodes-process" }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[profile.plugin]
+inherits = "release"
+panic = "unwind"

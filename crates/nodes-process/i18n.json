@@ -1,0 +1,72 @@
+{
+  "domain": {
+    "zh": "进程执行",
+    "en": "Process"
+  },
+  "groups": {
+    "command": {
+      "zh": "命令执行",
+      "en": "Commands"
+    },
+    "env": {
+      "zh": "环境变量",
+      "en": "Environment"
+    }
+  },
+  "params": {
+    "default_value": {
+      "zh": "默认值",
+      "en": "Default value"
+    },
+    "env_json": {
+      "zh": "附加环境变量（JSON）",
+      "en": "Extra Env (JSON Object)"
+    },
+    "fail_on_nonzero": {
+      "zh": "非零退出码报错",
+      "en": "Fail on Non-Zero Exit"
+    },
+    "timeout_ms": {
+      "zh": "超时（毫秒）",
+      "en": "Timeout ms"
+    }
+  },
+  "nodes": {
+    "process.command.exec": {
+      "zh": {
+        "label": "执行外部命令",
+        "description": "直接启动外部可执行文件（不经隐式 Shell），捕获退出码与标准输出/错误。",
+        "category": "命令"
+      },
+      "en": {
+        "label": "Execute Command",
+        "description": "Run an external executable directly without an implicit shell.",
+        "category": "Command"
+      }
+    },
+    "process.command.which": {
+      "zh": {
+        "label": "查找可执行文件",
+        "description": "在系统 PATH 中查找指定命令的完整可执行路径。",
+        "category": "命令"
+      },
+      "en": {
+        "label": "Find Executable",
+        "description": "Locate an executable on PATH.",
+        "category": "Command"
+      }
+    },
+    "process.env.get": {
+      "zh": {
+        "label": "读取环境变量",
+        "description": "读取进程环境变量，未设置时返回配置的默认值。",
+        "category": "环境"
+      },
+      "en": {
+        "label": "Get Environment Variable",
+        "description": "Read a process environment variable with an optional fallback.",
+        "category": "Environment"
+      }
+    }
+  }
+}

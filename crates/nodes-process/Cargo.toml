@@ -1,0 +1,13 @@
+[package]
+name = "nodes-process"
+version = "0.1.3"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Controlled subprocess execution nodes for NodeFlow."
+
+[dependencies]
+flow-core.workspace = true
+node-support.workspace = true
+process-client.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pluginId": "builtin.process",
+  "pluginVersion": "0.1.3",
+  "author": "NodeFlow",
+  "docs": [
+    {
+      "id": "process-guide-zh",
+      "translationKey": "process-guide",
+      "title": "进程插件指南",
+      "language": "zh",
+      "path": "docs/process-guide-zh.md"
+    },
+    {
+      "id": "process-guide-en",
+      "translationKey": "process-guide",
+      "title": "Process plugin guide",
+      "language": "en",
+      "path": "docs/process-guide-en.md"
+    }
+  ],
+  "examples": [
+    {
+      "id": "read-demo-env-zh",
+      "translationKey": "read-demo-env",
+      "title": "读取演示环境变量",
+      "summary": "只读取 NODEFLOW_DEMO_MESSAGE，不启动进程、不联网、不写文件。",
+      "notes": "使用 NODEFLOW_DEMO_MESSAGE，未设置时输出 demo-unset，exists 为 false。运行前不要把它设置成密钥。",
+      "language": "zh",
+      "path": "examples/read-demo-env-zh.json",
+      "requires": [
+        {
+          "pluginId": "builtin.process",
+          "version": "=0.1.3"
+        },
+        {
+          "pluginId": "builtin.values",
+          "version": "=0.1.12"
+        }
+      ],
+      "kinds": [
+        "values.source.string",
+        "process.env.get"
+      ]
+    },
+    {
+      "id": "read-demo-env-en",
+      "translationKey": "read-demo-env",
+      "title": "Read a demo environment variable",
+      "summary": "Reads only NODEFLOW_DEMO_MESSAGE. Does not start a process, access the network, or write files.",
+      "notes": "Set NODEFLOW_DEMO_MESSAGE to a non-secret value before starting NodeFlow. If absent, the result is demo-unset and exists is false.",
+      "language": "en",
+      "path": "examples/read-demo-env-en.json",
+      "requires": [
+        {
+          "pluginId": "builtin.process",
+          "version": "=0.1.3"
+        },
+        {
+          "pluginId": "builtin.values",
+          "version": "=0.1.12"
+        }
+      ],
+      "kinds": [
+        "values.source.string",
+        "process.env.get"
+      ]
+    }
+  ]
+}

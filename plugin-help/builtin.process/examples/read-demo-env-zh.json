@@ -1,0 +1,39 @@
+{
+  "version": 2,
+  "nodes": [
+    {
+      "id": "name",
+      "kind": "values.source.string",
+      "label": "环境变量名",
+      "position": [
+        0,
+        0
+      ],
+      "params": {
+        "value": "NODEFLOW_DEMO_MESSAGE"
+      }
+    },
+    {
+      "id": "lookup",
+      "kind": "process.env.get",
+      "label": "读取演示环境变量",
+      "position": [
+        320,
+        0
+      ],
+      "params": {
+        "default_value": "demo-unset"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "name",
+      "source_port": "string",
+      "target": "lookup",
+      "target_port": "name",
+      "edge_type": "default"
+    }
+  ]
+}

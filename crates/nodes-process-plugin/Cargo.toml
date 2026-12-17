@@ -1,0 +1,14 @@
+[package]
+name = "nodes-process-plugin"
+version = "0.1.3"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Dynamic-library (cdylib) wrapper for the process node domain."
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+nodes-process.workspace = true
+nodeflow-plugin-sdk.workspace = true
